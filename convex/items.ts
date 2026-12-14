@@ -25,6 +25,7 @@ export const list = query({
   handler: async (ctx) => {
     const items = await ctx.db.query("items").order("desc").take(WINDOW);
     return {
+      // eslint-disable-next-line @convex-dev/no-time-or-random-in-queries -- intentional, see above
       ranAt: Date.now(),
       items: items.map(({ _id, key, serverMs, listMs, listCached }) => ({ _id, key, serverMs, listMs, listCached })),
     };
